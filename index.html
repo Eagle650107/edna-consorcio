@@ -106,7 +106,7 @@
       irPara(proximo);
     }
 
-    function finalizar() {
+  function finalizar() {
       lead.whatsapp = document.getElementById('whatsapp').value.trim();
       enviarPlanilha();
 
@@ -116,8 +116,11 @@
         `• *Prazo:* ${lead.urgencia}\n\n` +
         `Gostaria de ver as opções!`;
 
-    window.location.href = `https://whatsapp.com{MEU_WHATSAPP}&text=${encodeURIComponent(texto)}`;
+      const urlWhats = "https://whatsapp.com" + encodeURIComponent(texto);
+      window.location.href = urlWhats;
     }
   </script>
+</body>
+</html>  
 </body>
 </html>
