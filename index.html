@@ -32,7 +32,7 @@
   <div class="card">
     <div class="header">
       <h1>Edna Alcântara</h1>
-      <span>Consultoria e Planejamento de Consórcio</span>
+      <span>Consultoria e Planejamento com Consórcio</span>
     </div>
 
     <div class="step-info">
@@ -42,7 +42,7 @@
     <div class="progress"><div class="bar" id="bar"></div></div>
 
     <div id="step1">
-      <h2>Qual objetivo patrimonial você deseja estruturar hoje?</h2>
+      <h2>Qual objetivo você deseja estruturar hoje?</h2>
       <p>Cada finalidade possui grupos, prazos e regras específicas de contemplação:</p>
       <button class="opt" onclick="responder('objetivo', 'Aquisição de Imóvel (casa, apto, terreno ou construção)', 2)">🏠 Aquisição de imóvel, terreno ou construção</button>
       <button class="opt" onclick="responder('objetivo', 'Troca ou compra de Veículo (carro, moto ou utilitário)', 2)">🚗 Compra ou troca de veículo</button>
@@ -81,7 +81,7 @@
     </div>
 
     <div id="step5" class="hidden">
-      <h2>Em qual horizonte de tempo você deseja realizar essa conquista?</h2>
+      <h2>Em quanto tempo você deseja realizar essa conquista?</h2>
       <p>Isso define se buscamos grupos em andamento ou grupos novos:</p>
       <button class="opt" onclick="responder('urgencia', 'Curto prazo (nos próximos 3 a 6 meses)', 6)">⚡ Curto prazo (nos próximos 3 a 6 meses)</button>
       <button class="opt" onclick="responder('urgencia', 'Médio prazo (entre 6 e 12 meses)', 6)">📅 Médio prazo (entre 6 e 12 meses)</button>
@@ -95,7 +95,7 @@
       <p>Informe como posso te chamar e clique abaixo para receber seu estudo personalizado no WhatsApp:</p>
       <label for="nome">Seu nome</label>
       <input type="text" id="nome" placeholder="Como prefere ser chamado(a)?" />
-      <label for="whatsapp">Seu WhatsApp com DDD (opcional)</label>
+      <label for="whatsapp">Seu WhatsApp com DDD </label>
       <input type="tel" id="whatsapp" placeholder="(21) 99999-9999" />
       <label for="instagram">Seu @ do Instagram (opcional)</label>
       <input type="text" id="instagram" placeholder="@seuperfil" />
@@ -105,7 +105,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "COLE_AQUI_A_SUA_URL_DO_SCRIPT";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqxbjyKSXjEZb03OQ_YImclmUOp7tw96fFE76gMFg07w7lr9cNXzCapt7CBdZI59nitw/exec";
     const lead = { nome: "", whatsapp: "", instagram: "", objetivo: "", valor: "", parcela: "", lance: "", urgencia: "" };
 
     function irPara(passo) {
@@ -143,7 +143,9 @@
         `• *Prazo:* ${lead.urgencia}\n\n` +
         `Gostaria de receber o estudo personalizado!`;
 
-      const destino = "https://whatsapp.com" + encodeURIComponent(texto);
+      const dominio = "https://whatsapp.com";
+      const caminho = "/send?phone=5521973776950&text=";
+      const destino = dominio + caminho + encodeURIComponent(texto);
       window.location.assign(destino);
     }
   </script>
