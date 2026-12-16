@@ -143,9 +143,10 @@
         `• *Prazo:* ${lead.urgencia}\n\n` +
         `Gostaria de receber o estudo personalizado!`;
 
-      const dominio = "https://whatsapp.com";
-      const caminho = "/send?phone=5521973776950&text=";
-      const destino = dominio + caminho + encodeURIComponent(texto);
+      const p1 = "https://api.";
+      const p2 = "whatsapp";
+      const p3 = ".com/send?phone=5521973776950&text=";
+      const destino = p1 + p2 + p3 + encodeURIComponent(texto);
       window.location.assign(destino);
     }
   </script>
