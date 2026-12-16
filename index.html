@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edna Alcântara · Simulação de Consórcio</title>
+  <title>Edna Alcântara · Pré-Diagnóstico de Consórcio</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #0b1120; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-    .card { background: #162032; width: 100%; max-width: 420px; border-radius: 18px; padding: 26px; border: 1px solid #263449; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
-    .header { text-align: center; margin-bottom: 18px; }
-    .header h1 { font-size: 1.15rem; margin: 0; color: #fff; }
-    .header span { font-size: 0.82rem; color: #94a3b8; }
-    .progress { height: 6px; background: #263449; border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
-    .bar { height: 100%; width: 20%; background: #dc2626; transition: width 0.3s; }
-    h2 { font-size: 1.2rem; margin: 0 0 8px; line-height: 1.35; }
-    p { font-size: 0.9rem; color: #94a3b8; margin: 0 0 18px; line-height: 1.4; }
-    input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #334155; background: #0b1120; color: #fff; font-size: 1rem; margin-bottom: 14px; }
+    body { margin: 0; background: #090d16; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .card { background: #111827; width: 100%; max-width: 460px; border-radius: 20px; padding: 28px 24px; border: 1px solid #1f2937; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #1f2937; padding-bottom: 16px; }
+    .header h1 { font-size: 1.25rem; margin: 0 0 4px; color: #ffffff; letter-spacing: -0.01em; }
+    .header span { font-size: 0.85rem; color: #9ca3af; display: block; }
+    .step-info { display: flex; justify-content: space-between; font-size: 0.78rem; color: #9ca3af; margin-bottom: 6px; font-weight: 500; }
+    .progress { height: 6px; background: #1f2937; border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
+    .bar { height: 100%; width: 16.6%; background: #dc2626; transition: width 0.35s ease; }
+    h2 { font-size: 1.18rem; margin: 0 0 8px; line-height: 1.35; color: #f9fafb; }
+    p { font-size: 0.9rem; color: #9ca3af; margin: 0 0 20px; line-height: 1.45; }
+    label { display: block; font-size: 0.84rem; color: #d1d5db; margin-bottom: 6px; font-weight: 500; }
+    input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid #374151; background: #090d16; color: #fff; font-size: 0.98rem; margin-bottom: 14px; }
     input:focus { outline: none; border-color: #dc2626; }
-    .opt { width: 100%; text-align: left; padding: 14px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #263449; background: #0b1120; color: #f8fafc; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
-    .opt:hover { border-color: #dc2626; background: #1e293b; }
-    .btn { width: 100%; padding: 15px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; }
-    .btn-whats { background: #16a34a; }
+    .opt { width: 100%; text-align: left; padding: 14px 16px; margin-bottom: 10px; border-radius: 12px; border: 1px solid #1f2937; background: #0f172a; color: #f3f4f6; font-size: 0.94rem; cursor: pointer; transition: all 0.2s; line-height: 1.35; }
+    .opt:hover { border-color: #dc2626; background: #1e293b; transform: translateY(-1px); }
+    .nav-back { background: none; border: none; color: #9ca3af; font-size: 0.85rem; cursor: pointer; padding: 8px 0 0; display: inline-block; }
+    .nav-back:hover { color: #fff; }
+    .btn-whats { width: 100%; padding: 16px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; margin-top: 6px; transition: background 0.2s; }
+    .btn-whats:hover { background: #15803d; }
     .hidden { display: none; }
   </style>
 </head>
@@ -28,77 +32,87 @@
   <div class="card">
     <div class="header">
       <h1>Edna Alcântara</h1>
-      <span>Planejamento Financeiro & Consórcio</span>
+      <span>Consultoria e Planejamento de Consórcio</span>
+    </div>
+
+    <div class="step-info">
+      <span>Pré-diagnóstico personalizado</span>
+      <span id="step-count">Etapa 1 de 6</span>
     </div>
     <div class="progress"><div class="bar" id="bar"></div></div>
 
     <div id="step1">
-      <h2>Qual é o seu @ do Instagram?</h2>
-      <p>Deixe seu perfil abaixo para iniciarmos sua simulação personalizada.</p>
-      <input type="text" id="instagram" placeholder="@seuperfil" required />
-      <button class="btn" onclick="salvarInicio()">Começar simulação</button>
+      <h2>Qual objetivo patrimonial você deseja estruturar hoje?</h2>
+      <p>Cada finalidade possui grupos, prazos e regras específicas de contemplação:</p>
+      <button class="opt" onclick="responder('objetivo', 'Aquisição de Imóvel (casa, apto, terreno ou construção)', 2)">🏠 Aquisição de imóvel, terreno ou construção</button>
+      <button class="opt" onclick="responder('objetivo', 'Troca ou compra de Veículo (carro, moto ou utilitário)', 2)">🚗 Compra ou troca de veículo</button>
+      <button class="opt" onclick="responder('objetivo', 'Investimento, renda passiva ou alavancagem patrimonial', 2)">📈 Investimento e alavancagem patrimonial</button>
+      <button class="opt" onclick="responder('objetivo', 'Expansão empresarial, frota ou sede própria', 2)">🏢 Expansão empresarial, frota ou sede</button>
     </div>
 
     <div id="step2" class="hidden">
-      <h2>O que você deseja conquistar?</h2>
-      <p>Selecione o seu objetivo principal:</p>
-      <button class="opt" onclick="responder('objetivo', 'Imóvel (casa, terreno ou construção)', 3)">🏠 Imóvel / Terreno / Construção</button>
-      <button class="opt" onclick="responder('objetivo', 'Veículo (carro ou moto)', 3)">🚗 Veículo (Carro ou Moto)</button>
-      <button class="opt" onclick="responder('objetivo', 'Investimento / Alavancagem', 3)">📈 Investimento / Alavancagem</button>
-      <button class="opt" onclick="responder('objetivo', 'Empresarial / Frota / Sede', 3)">🏢 Empresarial</button>
+      <h2>Qual faixa de crédito melhor atende ao seu projeto?</h2>
+      <p>Não precisa ser o valor exato — usamos como referência para filtrar os melhores grupos:</p>
+      <button class="opt" onclick="responder('valor', 'Até R$ 150 mil', 3)">Até R$ 150 mil</button>
+      <button class="opt" onclick="responder('valor', 'De R$ 150 mil a R$ 350 mil', 3)">De R$ 150 mil a R$ 350 mil</button>
+      <button class="opt" onclick="responder('valor', 'De R$ 350 mil a R$ 700 mil', 3)">De R$ 350 mil a R$ 700 mil</button>
+      <button class="opt" onclick="responder('valor', 'Acima de R$ 700 mil', 3)">Acima de R$ 700 mil</button>
+      <button class="nav-back" onclick="irPara(1)">← Voltar</button>
     </div>
 
     <div id="step3" class="hidden">
-      <h2>Qual valor de crédito você busca?</h2>
-      <p>Escolha uma faixa aproximada:</p>
-      <button class="opt" onclick="responder('valor', 'Até R$ 100 mil', 4)">Até R$ 100 mil</button>
-      <button class="opt" onclick="responder('valor', 'De R$ 100 mil a R$ 300 mil', 4)">De R$ 100 mil a R$ 300 mil</button>
-      <button class="opt" onclick="responder('valor', 'De R$ 300 mil a R$ 600 mil', 4)">De R$ 300 mil a R$ 600 mil</button>
-      <button class="opt" onclick="responder('valor', 'Acima de R$ 600 mil', 4)">Acima de R$ 600 mil</button>
+      <h2>Qual valor de parcela mensal se encaixa no seu planejamento?</h2>
+      <p>O segredo de um bom consórcio é manter o fluxo de caixa saudável até a contemplação:</p>
+      <button class="opt" onclick="responder('parcela', 'Até R$ 1.200 / mês', 4)">Até R$ 1.200 / mês</button>
+      <button class="opt" onclick="responder('parcela', 'De R$ 1.200 a R$ 2.800 / mês', 4)">De R$ 1.200 a R$ 2.800 / mês</button>
+      <button class="opt" onclick="responder('parcela', 'De R$ 2.800 a R$ 5.500 / mês', 4)">De R$ 2.800 a R$ 5.500 / mês</button>
+      <button class="opt" onclick="responder('parcela', 'Acima de R$ 5.500 / mês', 4)">Acima de R$ 5.500 / mês</button>
+      <button class="nav-back" onclick="irPara(2)">← Voltar</button>
     </div>
 
     <div id="step4" class="hidden">
-      <h2>Qual é o seu prazo ideal?</h2>
-      <p>Isso ajuda a definir a melhor estratégia de contemplação:</p>
-      <button class="opt" onclick="responder('urgencia', 'O quanto antes (tenho valor de lance)', 5)">⚡ O quanto antes (tenho lance)</button>
-      <button class="opt" onclick="responder('urgencia', 'Nos próximos 6 a 12 meses', 5)">📅 Nos próximos 6 a 12 meses</button>
-      <button class="opt" onclick="responder('urgencia', 'Planejamento de médio/longo prazo', 5)">🎯 Médio ou longo prazo</button>
+      <h2>Qual estratégia de contemplação faz mais sentido para você?</h2>
+      <p>Podemos acelerar a retirada do crédito usando recursos próprios ou da própria carta:</p>
+      <button class="opt" onclick="responder('lance', 'Tenho recurso próprio disponível para ofertar lance', 5)">💰 Tenho recurso próprio para ofertar lance</button>
+      <button class="opt" onclick="responder('lance', 'Pretendo usar saldo de FGTS (para imóvel)', 5)">🏦 Pretendo utilizar saldo de FGTS</button>
+      <button class="opt" onclick="responder('lance', 'Quero avaliar lance embutido (descontado da carta)', 5)">📊 Quero avaliar lance embutido da própria carta</button>
+      <button class="opt" onclick="responder('lance', 'Prefiro planejamento sem lance (sorteio / longo prazo)', 5)">🎯 Planejamento sem lance (sorteio)</button>
+      <button class="nav-back" onclick="irPara(3)">← Voltar</button>
     </div>
 
     <div id="step5" class="hidden">
-      <h2>Qual seu WhatsApp com DDD?</h2>
-      <p>Opcional — se preferir, clique direto no botão verde para falar comigo.</p>
+      <h2>Em qual horizonte de tempo você deseja realizar essa conquista?</h2>
+      <p>Isso define se buscamos grupos em andamento ou grupos novos:</p>
+      <button class="opt" onclick="responder('urgencia', 'Curto prazo (nos próximos 3 a 6 meses)', 6)">⚡ Curto prazo (nos próximos 3 a 6 meses)</button>
+      <button class="opt" onclick="responder('urgencia', 'Médio prazo (entre 6 e 12 meses)', 6)">📅 Médio prazo (entre 6 e 12 meses)</button>
+      <button class="opt" onclick="responder('urgencia', 'Planejamento estruturado (1 a 3 anos)', 6)">🗓️ Planejamento estruturado (1 a 3 anos)</button>
+      <button class="opt" onclick="responder('urgencia', 'Longo prazo / construção de patrimônio sem pressa', 6)">🌱 Longo prazo / construção de patrimônio</button>
+      <button class="nav-back" onclick="irPara(4)">← Voltar</button>
+    </div>
+
+    <div id="step6" class="hidden">
+      <h2>Diagnóstico concluído!</h2>
+      <p>Informe como posso te chamar e clique abaixo para receber seu estudo personalizado no WhatsApp:</p>
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" placeholder="Como prefere ser chamado(a)?" />
+      <label for="whatsapp">Seu WhatsApp com DDD (opcional)</label>
       <input type="tel" id="whatsapp" placeholder="(21) 99999-9999" />
-      <button class="btn btn-whats" onclick="finalizar()">Receber estudo no WhatsApp</button>
+      <label for="instagram">Seu @ do Instagram (opcional)</label>
+      <input type="text" id="instagram" placeholder="@seuperfil" />
+      <button type="button" class="btn-whats" onclick="finalizar()">Receber diagnóstico no WhatsApp</button>
+      <button class="nav-back" onclick="irPara(5)">← Voltar</button>
     </div>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqxbjyKSXjEZb03OQ_YImclmUOp7tw96fFE76gMFg07w7lr9cNXzCapt7CBdZI59nitw/exec";
-    const MEU_WHATSAPP = "5521973776950";
-    const lead = { instagram: "", whatsapp: "", objetivo: "", valor: "", urgencia: "" };
+    const SCRIPT_URL = "COLE_AQUI_A_SUA_URL_DO_SCRIPT";
+    const lead = { nome: "", whatsapp: "", instagram: "", objetivo: "", valor: "", parcela: "", lance: "", urgencia: "" };
 
     function irPara(passo) {
       document.querySelectorAll('[id^="step"]').forEach(el => el.classList.add('hidden'));
       document.getElementById('step' + passo).classList.remove('hidden');
-      document.getElementById('bar').style.width = (passo * 20) + '%';
-    }
-
-    function enviarPlanilha() {
-      if (!SCRIPT_URL.startsWith("http")) return;
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify(lead)
-      });
-    }
-
-    function salvarInicio() {
-      const ig = document.getElementById('instagram').value.trim();
-      if (!ig) { alert("Por favor, digite seu @ do Instagram."); return; }
-      lead.instagram = ig.startsWith("@") ? ig : "@" + ig;
-      enviarPlanilha();
-      irPara(2);
+      document.getElementById('bar').style.width = Math.round((passo / 6) * 100) + '%';
+      document.getElementById('step-count').innerText = 'Etapa ' + passo + ' de 6';
     }
 
     function responder(campo, valor, proximo) {
@@ -106,21 +120,32 @@
       irPara(proximo);
     }
 
-  function finalizar() {
+    function finalizar() {
+      lead.nome = document.getElementById('nome').value.trim();
       lead.whatsapp = document.getElementById('whatsapp').value.trim();
-      enviarPlanilha();
+      const ig = document.getElementById('instagram').value.trim();
+      lead.instagram = ig ? (ig.startsWith("@") ? ig : "@" + ig) : "";
 
-      const texto = `Olá, Edna! Vim pelo Instagram (${lead.instagram}) e preenchi a simulação:\n\n` +
+      if (SCRIPT_URL.startsWith("http")) {
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(lead)
+        }).catch(() => {});
+      }
+
+      const saudacao = lead.nome ? `Olá, Edna! Aqui é *${lead.nome}*.` : `Olá, Edna!`;
+      const texto = `${saudacao} Acabei de preencher o pré-diagnóstico de consórcio:\n\n` +
         `• *Objetivo:* ${lead.objetivo}\n` +
-        `• *Crédito:* ${lead.valor}\n` +
+        `• *Crédito estimado:* ${lead.valor}\n` +
+        `• *Parcela mensal:* ${lead.parcela}\n` +
+        `• *Estratégia de lance:* ${lead.lance}\n` +
         `• *Prazo:* ${lead.urgencia}\n\n` +
-        `Gostaria de ver as opções!`;
+        `Gostaria de receber o estudo personalizado!`;
 
-      const urlWhats = "https://whatsapp.com" + encodeURIComponent(texto);
-      window.location.href = urlWhats;
+      const destino = "https://whatsapp.com" + encodeURIComponent(texto);
+      window.location.assign(destino);
     }
   </script>
-</body>
-</html>  
 </body>
 </html>
