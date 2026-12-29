@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edna Alcântara · Consultoria e Planejamento Patrimonial</title>
+  <title>Edna Alcântara · Consultoria de Consórcio e Investimentos</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: #F7FAFC; color: #3A4A65; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-    .card { background: #FFFFFF; width: 100%; max-width: 460px; border-radius: 20px; padding: 28px 24px; border: 1px solid #E2E8F0; box-shadow: 0 12px 32px rgba(58, 74, 101, 0.08); }
+    .card { background: #FFFFFF; width: 100%; max-width: 470px; border-radius: 20px; padding: 28px 24px; border: 1px solid #E2E8F0; box-shadow: 0 12px 32px rgba(58, 74, 101, 0.08); }
     .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #EDF2F7; padding-bottom: 16px; }
-    .badge { display: inline-block; background: #FFF5F5; color: #CE2616; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; margin-bottom: 8px; border: 1px solid #FED7D7; }
-    .header h1 { font-size: 1.3rem; margin: 0 0 4px; color: #3A4A65; letter-spacing: -0.01em; }
+    .badge { display: inline-block; background: #FFF5F5; color: #CE2616; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; margin-bottom: 8px; border: 1px solid #FED7D7; }
+    .header h1 { font-size: 1.32rem; margin: 0 0 4px; color: #3A4A65; letter-spacing: -0.01em; }
     .header span { font-size: 0.85rem; color: #64748B; display: block; }
+    .intro-box { text-align: center; padding: 6px 0 4px; }
+    .intro-box p { font-size: 0.92rem; color: #475569; margin: 0 0 14px; line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 22px; }
+    .tag { background: #F1F5F9; color: #3A4A65; font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 99px; }
+    .btn-primary { width: 100%; padding: 16px; border: none; border-radius: 12px; background: #CE2616; color: #FFFFFF; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 14px rgba(206, 38, 22, 0.25); }
+    .btn-primary:hover { background: #B01E10; }
     .step-info { display: flex; justify-content: space-between; font-size: 0.78rem; color: #64748B; margin-bottom: 6px; font-weight: 600; }
     .progress { height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
-    .bar { height: 100%; width: 16.6%; background: #CE2616; transition: width 0.35s ease; }
-    h2 { font-size: 1.16rem; margin: 0 0 8px; line-height: 1.35; color: #1E293B; }
-    p { font-size: 0.88rem; color: #64748B; margin: 0 0 20px; line-height: 1.45; }
+    .bar { height: 100%; width: 12.5%; background: #CE2616; transition: width 0.35s ease; }
+    h2 { font-size: 1.15rem; margin: 0 0 8px; line-height: 1.35; color: #1E293B; }
+    .sub { font-size: 0.88rem; color: #64748B; margin: 0 0 20px; line-height: 1.45; }
     label { display: block; font-size: 0.84rem; color: #3A4A65; margin-bottom: 6px; font-weight: 600; }
     input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; font-size: 0.98rem; margin-bottom: 14px; }
     input:focus { outline: none; border-color: #CE2616; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(206, 38, 22, 0.1); }
@@ -32,89 +38,188 @@
 <body>
   <div class="card">
     <div class="header">
-      <div class="badge">CONSÓRCIO</div>
+      <div class="badge">+ de 18 anos no mercado financeiro</div>
       <h1>Edna Alcântara</h1>
-      <span>Consultoria e Planejamento Patrimonial</span>
+      <span>Consultora de Consórcio e Investimentos</span>
     </div>
 
-    <div class="step-info">
-      <span>Pré-diagnóstico personalizado</span>
-      <span id="step-count">Etapa 1 de 6</span>
+    <div id="step0" class="intro-box">
+      <p>Planejamento financeiro estratégico para você e sua empresa conquistarem bens e patrimônio com organização e parcelas que cabem no orçamento.</p>
+      <div class="tags">
+        <span class="tag">Imóveis</span>
+        <span class="tag">Veículos</span>
+        <span class="tag">Investimento</span>
+        <span class="tag">Empresas</span>
+      </div>
+      <button type="button" class="btn-primary" onclick="irPara(1)">Iniciar Pré-Diagnóstico (1 min)</button>
     </div>
-    <div class="progress"><div class="bar" id="bar"></div></div>
 
-    <div id="step1">
-      <h2>Qual seu objetivo hoje?</h2>
-      <p>Cada finalidade possui grupos, prazos e regras específicas de contemplação:</p>
-      <button class="opt" onclick="responder('objetivo', 'Aquisição de Imóvel (casa, apto, terreno ou construção)', 2)">🏠 Aquisição de imóvel, terreno ou construção</button>
-      <button class="opt" onclick="responder('objetivo', 'Troca ou compra de Veículo (carro, moto ou utilitário)', 2)">🚗 Compra ou troca de veículo</button>
-      <button class="opt" onclick="responder('objetivo', 'Investimento, renda passiva ou alavancagem patrimonial', 2)">📈 Investimento e alavancagem patrimonial</button>
-      <button class="opt" onclick="responder('objetivo', 'Expansão empresarial, frota ou sede própria', 2)">🏢 Expansão empresarial, frota ou sede</button>
+    <div id="quiz-header" class="hidden">
+      <div class="step-info">
+        <span>Pré-diagnóstico personalizado</span>
+        <span id="step-count">Etapa 1 de 8</span>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+
+    <div id="step1" class="hidden">
+      <h2>Qual objetivo patrimonial você deseja estruturar hoje?</h2>
+      <p class="sub">Cada finalidade possui grupos, prazos e regras específicas de contemplação:</p>
+      <button class="opt" onclick="escolherObjetivo('imovel', 'Aquisição de Imóvel')">🏠 Aquisição de imóvel, terreno ou construção</button>
+      <button class="opt" onclick="escolherObjetivo('veiculo', 'Compra ou troca de Veículo')">🚗 Compra ou troca de veículo</button>
+      <button class="opt" onclick="escolherObjetivo('investimento', 'Investimento e alavancagem patrimonial')">📈 Investimento e alavancagem patrimonial</button>
+      <button class="opt" onclick="escolherObjetivo('empresa', 'Expansão empresarial')">🏢 Expansão empresarial, frota ou sede</button>
+      <button class="nav-back" onclick="irPara(0)">← Voltar</button>
     </div>
 
     <div id="step2" class="hidden">
-      <h2>Qual faixa de crédito melhor atende ao seu projeto?</h2>
-      <p>Não precisa ser o valor exato — usamos como referência para filtrar os melhores grupos:</p>
-      <button class="opt" onclick="responder('valor', 'Até R$ 150 mil', 3)">Até R$ 150 mil</button>
-      <button class="opt" onclick="responder('valor', 'De R$ 150 mil a R$ 350 mil', 3)">De R$ 150 mil a R$ 350 mil</button>
-      <button class="opt" onclick="responder('valor', 'De R$ 350 mil a R$ 700 mil', 3)">De R$ 350 mil a R$ 700 mil</button>
-      <button class="opt" onclick="responder('valor', 'Acima de R$ 700 mil', 3)">Acima de R$ 700 mil</button>
+      <h2 id="titulo-step2">Qual é o foco específico do seu projeto?</h2>
+      <p id="sub-step2" class="sub">Selecione a opção que mais se aproxima do que você busca:</p>
+      <div id="opcoes-step2"></div>
       <button class="nav-back" onclick="irPara(1)">← Voltar</button>
     </div>
 
     <div id="step3" class="hidden">
-      <h2>Qual valor de parcela mensal se encaixa no seu planejamento?</h2>
-      <p>O segredo de um bom consórcio é manter o fluxo de caixa saudável até a contemplação:</p>
-      <button class="opt" onclick="responder('parcela', 'Até R$ 1.200 / mês', 4)">Até R$ 1.200 / mês</button>
-      <button class="opt" onclick="responder('parcela', 'De R$ 1.200 a R$ 2.800 / mês', 4)">De R$ 1.200 a R$ 2.800 / mês</button>
-      <button class="opt" onclick="responder('parcela', 'De R$ 2.800 a R$ 5.500 / mês', 4)">De R$ 2.800 a R$ 5.500 / mês</button>
-      <button class="opt" onclick="responder('parcela', 'Acima de R$ 5.500 / mês', 4)">Acima de R$ 5.500 / mês</button>
+      <h2>Qual frase melhor descreve o seu momento atual?</h2>
+      <p class="sub">Isso me ajuda a preparar uma comparação justa para a sua realidade:</p>
+      <button class="opt" onclick="responder('momento', 'Estou comparando consórcio com financiamento bancário', 4)">⚖️ Estou comparando consórcio com financiamento</button>
+      <button class="opt" onclick="responder('momento', 'Quero sair do aluguel ou substituir um bem atual', 4)">🔄 Quero sair do aluguel ou trocar meu bem atual</button>
+      <button class="opt" onclick="responder('momento', 'Busco multiplicar patrimônio de forma planejada', 4)">🏛️ Busco multiplicar patrimônio sem pagar juros altos</button>
+      <button class="opt" onclick="responder('momento', 'Já conheço consórcio e busco uma consultoria estratégica', 4)">⭐ Já conheço consórcio e busco estratégia de lance</button>
       <button class="nav-back" onclick="irPara(2)">← Voltar</button>
     </div>
 
     <div id="step4" class="hidden">
-      <h2>Qual estratégia de contemplação faz mais sentido para você?</h2>
-      <p>Podemos acelerar a retirada do crédito usando recursos próprios ou da própria carta:</p>
-      <button class="opt" onclick="responder('lance', 'Tenho recurso próprio disponível para ofertar lance', 5)">💰 Tenho recurso próprio para ofertar lance</button>
-      <button class="opt" onclick="responder('lance', 'Pretendo usar saldo de FGTS (para imóvel)', 5)">🏦 Pretendo utilizar saldo de FGTS</button>
-      <button class="opt" onclick="responder('lance', 'Quero avaliar lance embutido (descontado da carta)', 5)">📊 Quero avaliar lance embutido da própria carta</button>
-      <button class="opt" onclick="responder('lance', 'Prefiro planejamento sem lance (sorteio / longo prazo)', 5)">🎯 Planejamento sem lance (sorteio)</button>
+      <h2>Qual faixa de crédito melhor atende ao seu projeto?</h2>
+      <p class="sub">Não precisa ser o valor exato — usamos como referência para filtrar os melhores grupos:</p>
+      <button class="opt" onclick="responder('valor', 'Até R$ 150 mil', 5)">Até R$ 150 mil</button>
+      <button class="opt" onclick="responder('valor', 'De R$ 150 mil a R$ 350 mil', 5)">De R$ 150 mil a R$ 350 mil</button>
+      <button class="opt" onclick="responder('valor', 'De R$ 350 mil a R$ 700 mil', 5)">De R$ 350 mil a R$ 700 mil</button>
+      <button class="opt" onclick="responder('valor', 'Acima de R$ 700 mil', 5)">Acima de R$ 700 mil</button>
       <button class="nav-back" onclick="irPara(3)">← Voltar</button>
     </div>
 
     <div id="step5" class="hidden">
-      <h2>Em qual horizonte de tempo você deseja realizar essa conquista?</h2>
-      <p>Isso define se buscamos grupos em andamento ou grupos novos:</p>
-      <button class="opt" onclick="responder('urgencia', 'Curto prazo (nos próximos 3 a 6 meses)', 6)">⚡ Curto prazo (nos próximos 3 a 6 meses)</button>
-      <button class="opt" onclick="responder('urgencia', 'Médio prazo (entre 6 e 12 meses)', 6)">📅 Médio prazo (entre 6 e 12 meses)</button>
-      <button class="opt" onclick="responder('urgencia', 'Planejamento estruturado (1 a 3 anos)', 6)">🗓️ Planejamento estruturado (1 a 3 anos)</button>
-      <button class="opt" onclick="responder('urgencia', 'Longo prazo / construção de patrimônio sem pressa', 6)">🌱 Longo prazo / construção de patrimônio</button>
+      <h2>Qual valor de parcela mensal se encaixa no seu planejamento?</h2>
+      <p class="sub">O segredo de um bom consórcio é manter o fluxo de caixa saudável até a contemplação:</p>
+      <button class="opt" onclick="responder('parcela', 'Até R$ 1.200 / mês', 6)">Até R$ 1.200 / mês</button>
+      <button class="opt" onclick="responder('parcela', 'De R$ 1.200 a R$ 2.800 / mês', 6)">De R$ 1.200 a R$ 2.800 / mês</button>
+      <button class="opt" onclick="responder('parcela', 'De R$ 2.800 a R$ 5.500 / mês', 6)">De R$ 2.800 a R$ 5.500 / mês</button>
+      <button class="opt" onclick="responder('parcela', 'Acima de R$ 5.500 / mês', 6)">Acima de R$ 5.500 / mês</button>
       <button class="nav-back" onclick="irPara(4)">← Voltar</button>
     </div>
 
     <div id="step6" class="hidden">
+      <h2>Qual estratégia de contemplação faz mais sentido para você?</h2>
+      <p class="sub">Podemos acelerar a retirada do crédito usando recursos próprios ou da própria carta:</p>
+      <button class="opt" onclick="responder('lance', 'Tenho recurso próprio disponível para ofertar lance', 7)">💰 Tenho recurso próprio para ofertar lance</button>
+      <button class="opt" onclick="responder('lance', 'Pretendo usar saldo de FGTS (para imóvel)', 7)">🏦 Pretendo utilizar saldo de FGTS</button>
+      <button class="opt" onclick="responder('lance', 'Quero avaliar lance embutido (descontado da carta)', 7)">📊 Quero avaliar lance embutido da própria carta</button>
+      <button class="opt" onclick="responder('lance', 'Prefiro planejamento sem lance (sorteio / longo prazo)', 7)">🎯 Planejamento sem lance (sorteio)</button>
+      <button class="nav-back" onclick="irPara(5)">← Voltar</button>
+    </div>
+
+    <div id="step7" class="hidden">
+      <h2>Em qual horizonte de tempo você deseja realizar essa conquista?</h2>
+      <p class="sub">Isso define se buscamos grupos em andamento ou grupos novos:</p>
+      <button class="opt" onclick="responder('urgencia', 'Curto prazo (nos próximos 3 a 6 meses)', 8)">⚡ Curto prazo (nos próximos 3 a 6 meses)</button>
+      <button class="opt" onclick="responder('urgencia', 'Médio prazo (entre 6 e 12 meses)', 8)">📅 Médio prazo (entre 6 e 12 meses)</button>
+   <button class="opt" onclick="responder('urgencia', 'Planejamento estruturado (1 a 3 anos)', 8)">🗓️ Planejamento estruturado (1 a 3 anos)</button>
+      <button class="opt" onclick="responder('urgencia', 'Longo prazo / construção de patrimônio sem pressa', 8)">🌱 Longo prazo / construção de patrimônio</button>
+      <button class="nav-back" onclick="irPara(6)">← Voltar</button>
+    </div>
+
+    <div id="step8" class="hidden">
       <h2>Diagnóstico concluído!</h2>
-      <p>Informe como posso te chamar e clique abaixo para receber seu estudo personalizado no WhatsApp:</p>
+      <p class="sub">Informe como posso te chamar e clique abaixo para receber seu estudo personalizado no WhatsApp:</p>
       <label for="nome">Seu nome</label>
       <input type="text" id="nome" placeholder="Como prefere ser chamado(a)?" />
-      <label for="whatsapp">Seu WhatsApp com DDD </label>
+      <label for="whatsapp">Seu WhatsApp com DDD (opcional)</label>
       <input type="tel" id="whatsapp" placeholder="(21) 99999-9999" />
       <label for="instagram">Seu @ do Instagram (opcional)</label>
       <input type="text" id="instagram" placeholder="@seuperfil" />
       <button type="button" id="btn-final" class="btn-whats" onclick="finalizar()">Receber diagnóstico no WhatsApp</button>
-      <button class="nav-back" onclick="irPara(5)">← Voltar</button>
+      <button class="nav-back" onclick="irPara(7)">← Voltar</button>
     </div>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxN72vVGf24BQRukTgvNaGhZUDfif7ZM2Qk0tvV5X6TJHADNvS8okVQH3ZpoOcATiwUZQ/exec";
-    const lead = { nome: "", whatsapp: "", instagram: "", objetivo: "", valor: "", parcela: "", lance: "", urgencia: "" };
+    const lead = { nome: "", whatsapp: "", instagram: "", objetivo: "", detalhe: "", momento: "", valor: "", parcela: "", lance: "", urgencia: "" };
+
+    const ramificacoes = {
+      imovel: {
+        titulo: "Qual tipo de imóvel você pretende conquistar?",
+        sub: "As regras de documentação e uso de FGTS variam conforme o tipo de imóvel:",
+        opcoes: [
+          "🏡 Casa ou apartamento residencial pronto",
+          "🧱 Terreno ou compra de terreno + construção",
+          "🔨 Reforma ou ampliação de imóvel existente",
+          "🏢 Sala comercial, loja ou imóvel na planta"
+        ]
+      },
+      veiculo: {
+        titulo: "Qual categoria de veículo está nos seus planos?",
+        sub: "Definimos o prazo do grupo de acordo com o ano e tipo do veículo:",
+        opcoes: [
+          "🚘 Carro 0 km",
+          "🚙 Carro seminovo (até 8 anos de uso)",
+          "🏍️ Moto de média ou alta cilindrada",
+          "🚚 Utilitário, van ou caminhão"
+        ]
+      },
+      investimento: {
+        titulo: "Qual é a sua estratégia principal como investidor(a)?",
+        sub: "O consórcio funciona como ferramenta de alavancagem sem juros compostos:",
+        opcoes: [
+          "🔑 Comprar imóvel para gerar renda com aluguel",
+          "📈 Alavancagem patrimonial com lance embutido",
+          "💰 Formação de reserva de longo prazo / aposentadoria",
+          "🔁 Estratégia de contemplação e valorização de cota"
+        ]
+      },
+      empresa: {
+        titulo: "Qual necessidade da sua empresa vamos atender?",
+        sub: "Estruturamos planos com parcelas que preservam o capital de giro do negócio:",
+        opcoes: [
+          "🏢 Aquisição de sede própria ou galpão",
+          "🚐 Ampliação ou renovação de frota",
+          "⚙️ Compra de máquinas e equipamentos",
+          "📊 Imobilização patrimonial para a empresa"
+        ]
+      }
+    };
 
     function irPara(passo) {
       document.querySelectorAll('[id^="step"]').forEach(el => el.classList.add('hidden'));
       document.getElementById('step' + passo).classList.remove('hidden');
-      document.getElementById('bar').style.width = Math.round((passo / 6) * 100) + '%';
-      document.getElementById('step-count').innerText = 'Etapa ' + passo + ' de 6';
+
+      if (passo === 0) {
+        document.getElementById('quiz-header').classList.add('hidden');
+      } else {
+        document.getElementById('quiz-header').classList.remove('hidden');
+        document.getElementById('bar').style.width = Math.round((passo / 8) * 100) + '%';
+        document.getElementById('step-count').innerText = 'Etapa ' + passo + ' de 8';
+      }
+    }
+
+    function escolherObjetivo(chave, rotulo) {
+      lead.objetivo = rotulo;
+      const config = ramificacoes[chave];
+      document.getElementById('titulo-step2').innerText = config.titulo;
+      document.getElementById('sub-step2').innerText = config.sub;
+
+      const container = document.getElementById('opcoes-step2');
+      container.innerHTML = "";
+      config.opcoes.forEach(texto => {
+        const btn = document.createElement('button');
+        btn.className = 'opt';
+        btn.innerText = texto;
+        btn.onclick = () => responder('detalhe', texto.replace(/^[^\wÀ-ú]+/, '').trim(), 3);
+        container.appendChild(btn);
+      });
+
+      irPara(2);
     }
 
     function responder(campo, valor, proximo) {
@@ -144,7 +249,8 @@
 
       const saudacao = lead.nome ? `Olá, Edna! Aqui é *${lead.nome}*.` : `Olá, Edna!`;
       const texto = `${saudacao} Acabei de preencher o pré-diagnóstico de consórcio:\n\n` +
-        `• *Objetivo:* ${lead.objetivo}\n` +
+        `• *Objetivo:* ${lead.objetivo} (${lead.detalhe})\n` +
+        `• *Momento atual:* ${lead.momento}\n` +
         `• *Crédito estimado:* ${lead.valor}\n` +
         `• *Parcela mensal:* ${lead.parcela}\n` +
         `• *Estratégia de lance:* ${lead.lance}\n` +
@@ -163,3 +269,13 @@
   </script>
 </body>
 </html>
+      
+     
+   
+     
+      
+     
+    
+          
+
+     
