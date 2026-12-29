@@ -3,36 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edna Alcântara · Pré-Diagnóstico de Consórcio</title>
+  <title>Edna Alcântara · Consultoria e Planejamento Patrimonial</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #090d16; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-    .card { background: #111827; width: 100%; max-width: 460px; border-radius: 20px; padding: 28px 24px; border: 1px solid #1f2937; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-    .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #1f2937; padding-bottom: 16px; }
-    .header h1 { font-size: 1.25rem; margin: 0 0 4px; color: #ffffff; letter-spacing: -0.01em; }
-    .header span { font-size: 0.85rem; color: #9ca3af; display: block; }
-    .step-info { display: flex; justify-content: space-between; font-size: 0.78rem; color: #9ca3af; margin-bottom: 6px; font-weight: 500; }
-    .progress { height: 6px; background: #1f2937; border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
-    .bar { height: 100%; width: 16.6%; background: #dc2626; transition: width 0.35s ease; }
-    h2 { font-size: 1.18rem; margin: 0 0 8px; line-height: 1.35; color: #f9fafb; }
-    p { font-size: 0.9rem; color: #9ca3af; margin: 0 0 20px; line-height: 1.45; }
-    label { display: block; font-size: 0.84rem; color: #d1d5db; margin-bottom: 6px; font-weight: 500; }
-    input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid #374151; background: #090d16; color: #fff; font-size: 0.98rem; margin-bottom: 14px; }
-    input:focus { outline: none; border-color: #dc2626; }
-    .opt { width: 100%; text-align: left; padding: 14px 16px; margin-bottom: 10px; border-radius: 12px; border: 1px solid #1f2937; background: #0f172a; color: #f3f4f6; font-size: 0.94rem; cursor: pointer; transition: all 0.2s; line-height: 1.35; }
-    .opt:hover { border-color: #dc2626; background: #1e293b; transform: translateY(-1px); }
-    .nav-back { background: none; border: none; color: #9ca3af; font-size: 0.85rem; cursor: pointer; padding: 8px 0 0; display: inline-block; }
-    .nav-back:hover { color: #fff; }
-    .btn-whats { width: 100%; padding: 16px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; margin-top: 6px; transition: background 0.2s; }
-    .btn-whats:hover { background: #15803d; }
+    body { margin: 0; background: #F7FAFC; color: #3A4A65; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .card { background: #FFFFFF; width: 100%; max-width: 460px; border-radius: 20px; padding: 28px 24px; border: 1px solid #E2E8F0; box-shadow: 0 12px 32px rgba(58, 74, 101, 0.08); }
+    .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #EDF2F7; padding-bottom: 16px; }
+    .badge { display: inline-block; background: #FFF5F5; color: #CE2616; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; margin-bottom: 8px; border: 1px solid #FED7D7; }
+    .header h1 { font-size: 1.3rem; margin: 0 0 4px; color: #3A4A65; letter-spacing: -0.01em; }
+    .header span { font-size: 0.85rem; color: #64748B; display: block; }
+    .step-info { display: flex; justify-content: space-between; font-size: 0.78rem; color: #64748B; margin-bottom: 6px; font-weight: 600; }
+    .progress { height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
+    .bar { height: 100%; width: 16.6%; background: #CE2616; transition: width 0.35s ease; }
+    h2 { font-size: 1.16rem; margin: 0 0 8px; line-height: 1.35; color: #1E293B; }
+    p { font-size: 0.88rem; color: #64748B; margin: 0 0 20px; line-height: 1.45; }
+    label { display: block; font-size: 0.84rem; color: #3A4A65; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; font-size: 0.98rem; margin-bottom: 14px; }
+    input:focus { outline: none; border-color: #CE2616; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(206, 38, 22, 0.1); }
+    .opt { width: 100%; text-align: left; padding: 14px 16px; margin-bottom: 10px; border-radius: 12px; border: 1px solid #E2E8F0; background: #F8FAFC; color: #3A4A65; font-size: 0.94rem; font-weight: 500; cursor: pointer; transition: all 0.2s; line-height: 1.35; }
+    .opt:hover { border-color: #CE2616; background: #FFF5F5; color: #CE2616; transform: translateY(-1px); }
+    .nav-back { background: none; border: none; color: #64748B; font-size: 0.85rem; font-weight: 500; cursor: pointer; padding: 8px 0 0; display: inline-block; }
+    .nav-back:hover { color: #CE2616; }
+    .btn-whats { width: 100%; padding: 16px; border: none; border-radius: 12px; background: #16A34A; color: #FFFFFF; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; margin-top: 6px; transition: background 0.2s; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); }
+    .btn-whats:hover { background: #15803D; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="header">
+      <div class="badge">Consórcio</div>
       <h1>Edna Alcântara</h1>
-      <span>Consultoria e Planejamento com Consórcio</span>
+      <span>Consultoria e Planejamento de Consórcio</span>
     </div>
 
     <div class="step-info">
@@ -42,7 +44,7 @@
     <div class="progress"><div class="bar" id="bar"></div></div>
 
     <div id="step1">
-      <h2>Qual objetivo você deseja estruturar hoje?</h2>
+      <h2>Qual seu objetivo hoje?</h2>
       <p>Cada finalidade possui grupos, prazos e regras específicas de contemplação:</p>
       <button class="opt" onclick="responder('objetivo', 'Aquisição de Imóvel (casa, apto, terreno ou construção)', 2)">🏠 Aquisição de imóvel, terreno ou construção</button>
       <button class="opt" onclick="responder('objetivo', 'Troca ou compra de Veículo (carro, moto ou utilitário)', 2)">🚗 Compra ou troca de veículo</button>
@@ -81,7 +83,7 @@
     </div>
 
     <div id="step5" class="hidden">
-      <h2>Em quanto tempo você deseja realizar essa conquista?</h2>
+      <h2>Em qual horizonte de tempo você deseja realizar essa conquista?</h2>
       <p>Isso define se buscamos grupos em andamento ou grupos novos:</p>
       <button class="opt" onclick="responder('urgencia', 'Curto prazo (nos próximos 3 a 6 meses)', 6)">⚡ Curto prazo (nos próximos 3 a 6 meses)</button>
       <button class="opt" onclick="responder('urgencia', 'Médio prazo (entre 6 e 12 meses)', 6)">📅 Médio prazo (entre 6 e 12 meses)</button>
@@ -95,17 +97,17 @@
       <p>Informe como posso te chamar e clique abaixo para receber seu estudo personalizado no WhatsApp:</p>
       <label for="nome">Seu nome</label>
       <input type="text" id="nome" placeholder="Como prefere ser chamado(a)?" />
-      <label for="whatsapp">Seu WhatsApp com DDD </label>
+      <label for="whatsapp">Seu WhatsApp com DDD (opcional)</label>
       <input type="tel" id="whatsapp" placeholder="(21) 99999-9999" />
       <label for="instagram">Seu @ do Instagram (opcional)</label>
       <input type="text" id="instagram" placeholder="@seuperfil" />
-      <button type="button" class="btn-whats" onclick="finalizar()">Receber diagnóstico no WhatsApp</button>
+      <button type="button" id="btn-final" class="btn-whats" onclick="finalizar()">Receber diagnóstico no WhatsApp</button>
       <button class="nav-back" onclick="irPara(5)">← Voltar</button>
     </div>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqxbjyKSXjEZb03OQ_YImclmUOp7tw96fFE76gMFg07w7lr9cNXzCapt7CBdZI59nitw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxN72vVGf24BQRukTgvNaGhZUDfif7ZM2Qk0tvV5X6TJHADNvS8okVQH3ZpoOcATiwUZQ/exec";
     const lead = { nome: "", whatsapp: "", instagram: "", objetivo: "", valor: "", parcela: "", lance: "", urgencia: "" };
 
     function irPara(passo) {
@@ -121,6 +123,10 @@
     }
 
     function finalizar() {
+      const btn = document.getElementById('btn-final');
+      btn.innerText = "Gerando estudo...";
+      btn.disabled = true;
+
       lead.nome = document.getElementById('nome').value.trim();
       lead.whatsapp = document.getElementById('whatsapp').value.trim();
       const ig = document.getElementById('instagram').value.trim();
@@ -130,25 +136,27 @@
         fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(lead)
         }).catch(() => {});
       }
 
       const saudacao = lead.nome ? `Olá, Edna! Aqui é *${lead.nome}*.` : `Olá, Edna!`;
-      const texto = `${saudacao} Acabei de preencher o pré-diagnóstico de consórcio:\n\n` +
-        `• *Objetivo:* ${lead.objetivo}\n` +
-        `• *Crédito estimado:* ${lead.valor}\n` +
-        `• *Parcela mensal:* ${lead.parcela}\n` +
-        `• *Estratégia de lance:* ${lead.lance}\n` +
-        `• *Prazo:* ${lead.urgencia}\n\n` +
-        `Gostaria de receber o estudo personalizado!`;
-
-      const p1 = "https://api.";
-      const p2 = "whatsapp";
-      const p3 = ".com/send?phone=5521973776950&text=";
-      const destino = p1 + p2 + p3 + encodeURIComponent(texto);
-      window.location.assign(destino);
-    }
-  </script>
+      const texto = ${saudacao} Acabei de preencher o pré-diagnóstico de consórcio:\n\n +
+• *Objetivo:* ${lead.objetivo}\n +
+• *Crédito estimado:* ${lead.valor}\n +
+• *Parcela mensal:* ${lead.parcela}\n +
+• *Estratégia de lance:* ${lead.lance}\n +
+• *Prazo:* ${lead.urgencia}\n\n +
+Gostaria de receber o estudo personalizado!;
+const p1 = "https://api.";
+const p2 = "whatsapp";
+const p3 = ".com/send?phone=5521973776950&text=";
+const destino = p1 + p2 + p3 + encodeURIComponent(texto);
+setTimeout(() => {
+window.location.assign(destino);
+}, 350);
+}
+</script>
 </body>
-</html>
