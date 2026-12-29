@@ -360,8 +360,12 @@
       const p1 = "https://api.";
       const p2 = "whatsapp";
       const p3 = ".com/send?phone=5521973776950&text=";
-const destino = p1 + p2 + p3 + encodeURIComponent(texto);
-setTimeout(() => {
-window.location.assign(destino);
-}, 350);
-}
+      const destino = p1 + p2 + p3 + encodeURIComponent(texto);
+
+      setTimeout(() => {
+        window.location.assign(destino);
+      }, 350);
+    }
+  </script>
+</body>
+</html>
