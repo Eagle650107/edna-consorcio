@@ -143,20 +143,23 @@
       }
 
       const saudacao = lead.nome ? `Olá, Edna! Aqui é *${lead.nome}*.` : `Olá, Edna!`;
-      const texto = ${saudacao} Acabei de preencher o pré-diagnóstico de consórcio:\n\n +
-• *Objetivo:* ${lead.objetivo}\n +
-• *Crédito estimado:* ${lead.valor}\n +
-• *Parcela mensal:* ${lead.parcela}\n +
-• *Estratégia de lance:* ${lead.lance}\n +
-• *Prazo:* ${lead.urgencia}\n\n +
-Gostaria de receber o estudo personalizado!;
-const p1 = "https://api.";
-const p2 = "whatsapp";
-const p3 = ".com/send?phone=5521973776950&text=";
-const destino = p1 + p2 + p3 + encodeURIComponent(texto);
-setTimeout(() => {
-window.location.assign(destino);
-}, 350);
-}
-</script>
+      const texto = `${saudacao} Acabei de preencher o pré-diagnóstico de consórcio:\n\n` +
+        `• *Objetivo:* ${lead.objetivo}\n` +
+        `• *Crédito estimado:* ${lead.valor}\n` +
+        `• *Parcela mensal:* ${lead.parcela}\n` +
+        `• *Estratégia de lance:* ${lead.lance}\n` +
+        `• *Prazo:* ${lead.urgencia}\n\n` +
+        `Gostaria de receber o estudo personalizado!`;
+
+      const p1 = "https://api.";
+      const p2 = "whatsapp";
+      const p3 = ".com/send?phone=5521973776950&text=";
+      const destino = p1 + p2 + p3 + encodeURIComponent(texto);
+
+      setTimeout(() => {
+        window.location.assign(destino);
+      }, 350);
+    }
+  </script>
 </body>
+</html>
